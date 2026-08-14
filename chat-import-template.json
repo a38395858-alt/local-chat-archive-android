@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conversations": [
+    {
+      "id": "contact-xiaoming",
+      "name": "小明",
+      "preview": "晚上见",
+      "time": "10:28",
+      "avatarColor": "#5B8DAF",
+      "unread": 0,
+      "messages": [
+        {
+          "id": "msg-001",
+          "time": "今天 10:26",
+          "kind": "system",
+          "content": "",
+          "isMine": false
+        },
+        {
+          "id": "msg-002",
+          "time": "10:27",
+          "kind": "text",
+          "content": "你好，最近怎么样？",
+          "isMine": false,
+          "senderName": "小明"
+        },
+        {
+          "id": "msg-003",
+          "time": "10:28",
+          "kind": "text",
+          "content": "挺好的，晚上见。",
+          "isMine": true
+        }
+      ]
+    },
+    {
+      "id": "group-example",
+      "name": "周末旅行群",
+      "memberCount": 3,
+      "time": "昨天",
+      "messages": [
+        {
+          "id": "group-msg-001",
+          "time": "昨天 20:16",
+          "kind": "text",
+          "content": "周六早上集合。",
+          "isMine": false,
+          "senderName": "清风徐来"
+        },
+        {
+          "id": "group-msg-002",
+          "time": "20:18",
+          "kind": "file",
+          "content": "旅行清单.pdf",
+          "detail": "PDF · 1.8 MB",
+          "isMine": true
+        }
+      ]
+    }
+  ]
+}

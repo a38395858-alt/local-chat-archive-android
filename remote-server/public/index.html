@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>本地聊记 · 远程管理</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section class="login-shell" id="loginShell" hidden>
+    <form class="login-panel" id="loginForm">
+      <div class="brand-mark" aria-hidden="true">记</div>
+      <h1>远程聊天管理</h1>
+      <p>登录后可以修改本地聊记中的账号、联系人、头像和对话。</p>
+      <label for="password">管理密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="primary-button" type="submit">登录</button>
+    </form>
+  </section>
+
+  <main class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div>
+        <h1>远程聊天管理</h1>
+        <p id="saveStatus">正在读取服务器数据…</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="quiet-button" id="refreshButton" type="button">刷新</button>
+        <button class="primary-button" id="saveButton" type="button">保存并发布</button>
+        <button class="icon-button" id="logoutButton" type="button" aria-label="退出登录" title="退出登录">退出</button>
+      </div>
+    </header>
+
+    <section class="account-strip" aria-labelledby="accountHeading">
+      <button class="avatar-button" id="accountAvatarButton" type="button" aria-label="更换个人头像">
+        <img id="accountAvatar" alt="个人头像">
+        <span>更换</span>
+      </button>
+      <input class="hidden-file" id="accountAvatarInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+      <div class="account-fields">
+        <label id="accountHeading" for="accountName">个人名字</label>
+        <input id="accountName" maxlength="80" placeholder="例如：村长">
+      </div>
+      <div class="publish-state">
+        <span class="state-dot"></span>
+        <span>保存后，已配置的手机即可同步</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="conversation-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>会话</h2>
+            <p id="conversationCount">0 个会话</p>
+          </div>
+          <button class="add-button" id="addConversationButton" type="button">＋ 新建</button>
+        </div>
+        <div class="conversation-list" id="conversationList"></div>
+      </aside>
+
+      <section class="editor-panel" id="editorPanel">
+        <div class="empty-state" id="emptyState">
+          <div aria-hidden="true">聊</div>
+          <h2>选择一个会话</h2>
+          <p>可以修改名字和头像，也可以增加、删除或调整聊天消息。</p>
+        </div>
+
+        <div class="conversation-editor" id="conversationEditor" hidden>
+          <header class="conversation-editor-header">
+            <button class="avatar-button contact-avatar" id="contactAvatarButton" type="button" aria-label="更换联系人头像">
+              <img id="contactAvatar" alt="联系人头像">
+              <span>更换</span>
+            </button>
+            <input class="hidden-file" id="contactAvatarInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            <div class="conversation-fields">
+              <label for="contactName">联系人或群聊名字</label>
+              <input id="contactName" maxlength="80">
+              <label class="compact-field" for="conversationTime">列表时间</label>
+              <input class="compact-input" id="conversationTime" maxlength="30" placeholder="例如：10:26、昨天">
+            </div>
+            <button class="danger-button" id="deleteConversationButton" type="button">删除会话</button>
+          </header>
+
+          <div class="message-toolbar">
+            <div>
+              <h2>聊天内容</h2>
+              <p id="messageCount">0 条消息</p>
+            </div>
+            <div class="toolbar-actions">
+              <button class="quiet-button" id="addTimeButton" type="button">添加时间</button>
+              <button class="add-button" id="addMessageButton" type="button">＋ 添加消息</button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="conversationItemTemplate">
+    <button class="conversation-item" type="button">
+      <img alt="">
+      <span class="conversation-copy">
+        <strong></strong>
+        <small></small>
+      </span>
+      <time></time>
+    </button>
+  </template>
+
+  <template id="messageTemplate">
+    <article class="message-card">
+      <div class="message-card-top">
+        <select class="message-direction" aria-label="消息发送方">
+          <option value="other">对方消息</option>
+          <option value="mine">我的消息</option>
+          <option value="system">时间提示</option>
+        </select>
+        <input class="message-time" aria-label="消息时间" maxlength="40" placeholder="10:26">
+        <select class="message-kind" aria-label="消息类型">
+          <option value="text">文字</option>
+          <option value="image">图片</option>
+          <option value="file">文件</option>
+          <option value="voice">语音</option>
+        </select>
+        <div class="move-actions">
+          <button class="icon-button move-up" type="button" aria-label="上移">↑</button>
+          <button class="icon-button move-down" type="button" aria-label="下移">↓</button>
+          <button class="icon-button delete-message" type="button" aria-label="删除">删除</button>
+        </div>
+      </div>
+      <textarea class="message-content" rows="2" maxlength="12000" aria-label="消息内容"></textarea>
+      <div class="media-row" hidden>
+        <img class="message-media-preview" alt="消息图片预览">
+        <button class="quiet-button upload-message-media" type="button">上传图片</button>
+        <input class="hidden-file message-media-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+      </div>
+    </article>
+  </template>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

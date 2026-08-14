@@ -1,0 +1,22 @@
+[Unit]
+Description=Local Chat Remote Admin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=localchat
+Group=localchat
+WorkingDirectory=/opt/local-chat-admin/remote-server
+EnvironmentFile=/etc/local-chat-admin.env
+ExecStart=/usr/bin/node /opt/local-chat-admin/remote-server/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/local-chat-admin
+
+[Install]
+WantedBy=multi-user.target

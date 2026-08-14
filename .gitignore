@@ -1,0 +1,34 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub/
+build/
+coverage/
+*.lock
+
+# Android/IDE
+.gradle/
+local.properties
+*.iml
+.idea/
+.vscode/
+
+# Signing
+*.jks
+*.keystore
+key.properties
+
+# Local toolchain cache
+.tools/
+
+# Generated packages and visual test artifacts
+*.apk
+artifacts/
+
+# Local conversion/intermediate files
+.tmp*
+
+# Private chat-record exports (keep templates, exclude real records)
+*-聊天记录.json
+assets/imports/
+remote-server/.test-data-live/
